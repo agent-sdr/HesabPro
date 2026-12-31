@@ -1,0 +1,40 @@
+# محیط مجازی و کش پایتون
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# دیتابیس، فایل لایسنس فعال و بکاپ‌های محلی
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.lic
+data/backups/*
+!data/.gitkeep
+!data/backups/.gitkeep
+
+# کلیدهای خصوصی و لایسنس‌های صادرشده (هرگز نباید در گیت‌هاب آپلود شوند)
+license_admin/keys/*
+!license_admin/keys/.gitkeep
+license_admin/issued_licenses/*
+!license_admin/issued_licenses/.gitkeep
+*.pem
+*.b64
+*.lic
+
+# خروجی ساخت فایل اجرایی PyInstaller
+build/
+dist/
+*.spec
+
+# فایل‌های سیستمی و ویرایشگر
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.zip
+*.rar

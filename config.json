@@ -1,0 +1,50 @@
+{
+  "server_host": "0.0.0.0",
+  "server_port": 8765,
+  "open_desktop_window": true,
+  "receipt_printer": {
+    "mode": "html_print",
+    "paper_width_mm": 80,
+    "windows_printer_name": "",
+    "ip": "192.168.1.200",
+    "port": 9100,
+    "open_drawer_on_cash": true
+  },
+  "kitchen_printer": {
+    "enabled": false,
+    "mode": "html_print",
+    "windows_printer_name": "",
+    "ip": "192.168.1.201",
+    "port": 9100
+  },
+  "bar_printer": {
+    "enabled": false,
+    "mode": "html_print",
+    "windows_printer_name": "",
+    "ip": "192.168.1.202",
+    "port": 9100
+  },
+  "label_printer": {
+    "mode": "html_svg",
+    "width_mm": 50,
+    "height_mm": 30,
+    "windows_printer_name": "",
+    "ip": "192.168.1.205",
+    "port": 9100
+  },
+  "pos_terminal": {
+    "enabled": false,
+    "mode": "simulation",
+    "protocol": "json_pcpos",
+    "ip": "192.168.1.150",
+    "port": 1362,
+    "com_port": "COM3",
+    "baudrate": 115200,
+    "timeout_sec": 45
+  },
+  "caller_id": {
+    "enabled": false,
+    "com_port": "COM4",
+    "baudrate": 9600
+  }
+}

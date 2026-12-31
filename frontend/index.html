@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="ivory" data-scale="normal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حساب‌پرو | سیستم جامع حسابداری و فروش</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <!-- Clean Grouped Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7z"/><path d="M8 9h8M8 13h5M15 15l1.5 1.5L19 13.5"/>
+        </svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title" id="sidebar-store-name">حساب‌پرو</div>
+        <div class="brand-sub" id="sidebar-profile-label">سیستم حسابداری جامع</div>
+      </div>
+    </div>
+
+    <nav class="nav-list" id="nav-list">
+      <div class="nav-group-label">عملیات روزانه</div>
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        داشبورد
+      </button>
+      <button class="nav-item" data-view="pos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M6 20h12M9 18v2M15 18v2M7 9h4M7 13h10"/></svg>
+        صندوق فروش
+      </button>
+      <button class="nav-item" data-view="tables" id="nav-tables" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="8" width="16" height="4" rx="1.5"/><path d="M6 12v7M18 12v7M9 4h6"/></svg>
+        سالن و میزها
+      </button>
+      <button class="nav-item" data-view="production" id="nav-production" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 20h20V10l-6 4V10l-6 4V4H2v16z"/></svg>
+        خط تولید و کارخانه
+      </button>
+
+      <div class="nav-group-label">کالا، فروش و اشخاص</div>
+      <button class="nav-item" data-view="products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>
+        کالاها و انبار
+      </button>
+      <button class="nav-item" data-view="invoices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        فاکتورها و پیش‌فاکتور
+      </button>
+      <button class="nav-item" data-view="parties">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 015 6"/></svg>
+        اشخاص و نسیه
+      </button>
+
+      <div class="nav-group-label">مالی و سیستم</div>
+      <button class="nav-item" data-view="cheques" id="nav-cheques">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4M14 15h4"/></svg>
+        چک و اقساط
+      </button>
+      <button class="nav-item" data-view="finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        مالی، حساب‌ها و سود و زیان
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        تنظیمات و سخت‌افزار
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <div class="user-avatar" id="sidebar-user-avatar">م</div>
+          <div style="min-width:0">
+            <div id="sidebar-user-name" style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">مدیر سیستم</div>
+            <div id="sidebar-user-role" style="font-size:11px;color:var(--text-muted)">مدیر کل</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openLoginModal()" title="تغییر کاربر">تغییر</button>
+      </div>
+      <div id="sidebar-license-pill"></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="btn btn-icon mobile-menu-btn" onclick="toggleSidebar()" title="منو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="topbar-title" id="topbar-title">داشبورد</span>
+        <span class="badge badge-muted num" id="topbar-date">1405/10/08</span>
+      </div>
+
+      <div class="topbar-left">
+        <button class="cmd-trigger" onclick="openCommandPalette()" title="جستجوی سریع سراسری">
+          <span style="display:inline-flex;align-items:center;gap:7px">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="cmd-hint">جستجوی سریع...</span>
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button class="btn btn-icon" onclick="cycleTheme()" id="theme-btn" title="تغییر تم ظاهری">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="btn btn-primary" onclick="switchView('pos')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          فروش جدید
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div id="readonly-banner" class="banner-readonly" style="display:none">
+        <span id="readonly-msg"></span>
+        <button class="btn btn-danger btn-sm" onclick="switchView('settings'); showSettingsTab('license');">فعال‌سازی لایسنس</button>
+      </div>
+
+      <!-- 1. DASHBOARD -->
+      <section class="view-section active" id="view-dashboard">
+        <div class="grid grid-4" id="dash-kpis"></div>
+
+        <div class="grid grid-2" style="margin-top:16px">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">روند ساعات فروش ماه جاری</h3>
+                <div class="card-sub">نمایش ساعات اوج مراجعه مشتریان</div>
+              </div>
+              <button class="btn btn-sm" onclick="switchView('finance'); showFinanceTab('pnl');">گزارش سود و زیان</button>
+            </div>
+            <div id="dash-hourly-chart" style="min-height:175px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">موجودی صندوق‌ها و حساب‌های بانکی</h3>
+                <div class="card-sub">وضعیت لحظه‌ای نقدینگی</div>
+              </div>
+              <button class="btn btn-sm" onclick="switchView('finance'); showFinanceTab('accounts');">مدیریت و انتقال</button>
+            </div>
+            <div id="dash-accounts"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card"><div class="card-header"><h3 class="card-title">هشدار اتمام موجودی</h3></div><div id="dash-low-stock"></div></div>
+          <div class="card"><div class="card-header"><h3 class="card-title">چک‌های نزدیک و تاریخ انقضا</h3></div><div id="dash-alerts"></div></div>
+          <div class="card"><div class="card-header"><h3 class="card-title">کالاهای راکد (۴۵ روز بدون فروش)</h3></div><div id="dash-dead-stock"></div></div>
+        </div>
+      </section>
+
+      <!-- 2. POS -->
+      <section class="view-section" id="view-pos">
+        <div class="pos-grid" id="pos-container">
+          <!-- Catalog -->
+          <div class="card" style="margin-bottom:0">
+            <div class="card-header" style="margin-bottom:12px">
+              <div style="flex:1;min-width:220px">
+                <input class="input" id="pos-search" placeholder="جستجوی کالا، کد فنی، مدل خودرو یا اسکن مستقیم بارکد..." autocomplete="off" />
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm" id="pos-layout-btn" onclick="togglePosLayout()">نمای لمسی</button>
+                <button class="btn btn-sm" onclick="openHeldInvoicesModal()">معلق‌ها</button>
+              </div>
+            </div>
+            <div id="pos-cat-pills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+            <div class="pos-catalog-grid" id="pos-catalog"></div>
+          </div>
+
+          <!-- Cart & Checkout -->
+          <div class="card" style="margin-bottom:0">
+            <div class="card-header" style="margin-bottom:10px">
+              <h3 class="card-title" id="pos-cart-title">سبد فروش</h3>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-ghost btn-sm" onclick="clearCart()">پاکسازی</button>
+                <button class="btn btn-sm" onclick="holdCurrentCart()">معلق (F6)</button>
+                <button class="btn btn-soft btn-sm" id="btn-save-proforma" onclick="saveAsProforma()">ذخیره پیش‌فاکتور</button>
+              </div>
+            </div>
+
+            <div class="tier-bar" id="pos-tier-bar" style="display:none">
+              <button class="tier-btn active" data-tier="retail" onclick="setPriceTier('retail')">خرده‌فروشی</button>
+              <button class="tier-btn" data-tier="wholesale" onclick="setPriceTier('wholesale')">عمده / همکار</button>
+              <button class="tier-btn" data-tier="vip" onclick="setPriceTier('vip')">شرکتی / VIP</button>
+            </div>
+
+            <div class="form-row" style="margin-bottom:8px;gap:8px">
+              <div style="display:flex;gap:6px">
+                <select class="select" id="pos-party"></select>
+                <button class="btn btn-icon" style="flex-shrink:0" onclick="openPartyModal()" title="افزودن سریع مشتری">+</button>
+              </div>
+              <div id="pos-restaurant-controls" style="display:none">
+                <select class="select" id="pos-channel">
+                  <option value="dine_in">سالن (میز)</option>
+                  <option value="takeaway">بیرون‌بر</option>
+                  <option value="delivery">ارسال با پیک</option>
+                </select>
+              </div>
+            </div>
+            <div id="pos-active-table-bar" style="display:none;margin-bottom:8px"></div>
+
+            <div class="cart-list" id="pos-cart-list"></div>
+
+            <!-- Logistics Box -->
+            <div class="logistics-box" id="pos-logistics-box" style="display:none">
+              <div style="font-weight:700;font-size:12px;margin-bottom:8px;color:var(--primary)">اطلاعات حمل‌ونقل، باسکول و پروژه</div>
+              <div class="form-row" style="gap:6px">
+                <select class="select" id="pos-vehicle">
+                  <option value="">نوع ماشین / تحویل حضوری</option>
+                  <option value="وانت نیسان">وانت نیسان</option>
+                  <option value="کامیونت خاور">کامیونت خاور</option>
+                  <option value="کامیون تک">کامیون تک (۱۰ تن)</option>
+                  <option value="کامیون جفت">کامیون جفت (۱۵ تن)</option>
+                  <option value="تریلی کفی / بغلدار">تریلی (۲۲ تا ۲۵ تن)</option>
+                  <option value="تانکر حمل">تانکر حمل سوخت/روغن</option>
+                  <option value="باربری / پیک">باربری / پیک</option>
+                </select>
+                <input class="input" type="number" id="pos-freight" placeholder="کرایه حمل" min="0" oninput="renderCart()" />
+                <input class="input" type="number" step="any" id="pos-weighbridge" placeholder="وزن باسکول" />
+              </div>
+              <div class="form-row" style="gap:6px;margin-top:6px">
+                <input class="input" id="pos-driver" placeholder="نام راننده" />
+                <input class="input" id="pos-plate" placeholder="پلاک خودرو حمل" />
+                <input class="input" id="pos-project" placeholder="نام پروژه / پلاک مشتری" />
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:8px">
+              <div class="form-row" style="margin-bottom:10px;gap:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>تخفیف کل (<span class="cur-lbl">تومان</span>)</label>
+                  <input class="input" type="number" id="pos-discount" value="0" min="0" oninput="renderCart()" />
+                </div>
+                <div class="field" style="margin-bottom:0" id="pos-extra-fee-wrap">
+                  <label>سرویس / بسته‌بندی (<span class="cur-lbl">تومان</span>)</label>
+                  <input class="input" type="number" id="pos-extra-fee" value="0" min="0" oninput="renderCart()" />
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--primary-soft);border-radius:11px;margin-bottom:10px">
+                <span style="font-weight:700;font-size:13px">مبلغ قابل پرداخت</span>
+                <span id="pos-grand-total" class="num" style="font-size:21px;font-weight:900;color:var(--primary)">0 تومان</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+                <button class="btn btn-success btn-lg" onclick="quickCheckout('cash')">تسویه نقدی (F2)</button>
+                <button class="btn btn-primary btn-lg" onclick="quickCheckout('pos')">کارتخوان (F4)</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn" style="flex:1" onclick="openSplitPaymentModal()">ترکیبی / نسیه / اقساط</button>
+                <button class="btn btn-warning" id="btn-save-table" style="display:none;flex:1" onclick="saveOpenTableOrder()">ثبت میز و چاپ آشپزخانه</button>
+              </div>
+              <div class="shortcut-bar">
+                <span><span class="kbd">F2</span> نقدی</span>
+                <span><span class="kbd">F4</span> کارتخوان</span>
+                <span><span class="kbd">F6</span> معلق</span>
+                <span><span class="kbd">F8</span> تخفیف</span>
+                <span><span class="kbd">F9</span> چاپ مجدد</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESTAURANT TABLES -->
+      <section class="view-section" id="view-tables">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">نقشه سالن و میزها</h3>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-sm" onclick="openAddTableModal()">+ میز جدید</button>
+              <button class="btn btn-sm" onclick="loadTables()">به‌روزرسانی</button>
+            </div>
+          </div>
+          <div class="tables-grid" id="tables-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. PRODUCTION LINE -->
+      <section class="view-section" id="view-production">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">ثبت دستور تولید جدید</h3></div>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:0">مواد اولیه طبق فرمول BOM از انبار کسر، محصول نهایی به انبار اضافه و بهای تمام‌شده دقیق محاسبه می‌شود.</p>
+            <div class="field"><label>محصول نهایی (دارای فرمول BOM)</label><select class="select" id="prd-product" onchange="previewProductionBom()"></select></div>
+            <div class="form-row">
+              <div class="field"><label>مقدار تولید</label><input class="input" type="number" step="any" id="prd-qty" value="10" oninput="previewProductionBom()" /></div>
+              <div class="field"><label>دستمزد و سربار این بچ (<span class="cur-lbl">تومان</span>)</label><input class="input" type="number" id="prd-overhead" value="0" oninput="previewProductionBom()" /></div>
+            </div>
+            <div class="field"><label>توضیحات خط تولید / شیفت</label><input class="input" id="prd-notes" /></div>
+            <div id="prd-bom-preview" style="margin-bottom:12px"></div>
+            <button class="btn btn-primary btn-lg" style="width:100%" onclick="submitProductionOrder()">ثبت تولید در انبار</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">تاریخچه بچ‌های تولید</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>کد بچ</th><th>تاریخ</th><th>محصول</th><th>تعداد</th><th>بهای واحد</th></tr></thead>
+                <tbody id="production-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PRODUCTS & INVENTORY -->
+      <section class="view-section" id="view-products">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">کالاها، خدمات و انبارداری</h3>
+              <div class="card-sub">مدیریت قیمت‌ها، متغیرها، انبارگردانی و چاپ لیبل بارکد</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ کالای جدید</button>
+              <button class="btn btn-sm" onclick="openStocktakeModal()">انبارگردانی</button>
+              <button class="btn btn-sm" onclick="openBulkPriceModal()">تغییر قیمت گروهی</button>
+              <label class="btn btn-sm" style="cursor:pointer">
+                ورود اکسل
+                <input type="file" accept=".xlsx,.csv" style="display:none" onchange="importProductsExcel(this)" />
+              </label>
+              <button class="btn btn-sm" onclick="window.location='/api/products/export-excel'">خروجی اکسل</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:8px;flex:1;min-width:240px;max-width:440px">
+              <input class="input" id="prod-search" placeholder="جستجو با نام، بارکد، کد فنی یا مشخصات..." oninput="loadProducts()" />
+              <button class="btn btn-sm" onclick="openCategoryModal()">+ دسته</button>
+            </div>
+            <div class="segmented" id="prod-stock-filters">
+              <button class="seg-btn active" onclick="setProductStockFilter('', this)">همه کالاها</button>
+              <button class="seg-btn" onclick="setProductStockFilter('low', this)">کم‌موجود</button>
+              <button class="seg-btn" onclick="setProductStockFilter('out', this)">ناموجود</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="products-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>نام کالا و مشخصات</th><th>دسته</th><th>بارکد / کد فنی</th><th>واحد</th>
+                  <th id="th-buy-price">قیمت خرید</th><th>قیمت فروش</th><th>موجودی</th><th>ویژگی‌ها</th><th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INVOICES & PROFORMA -->
+      <section class="view-section" id="view-invoices">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">فاکتورها، پیش‌فاکتورها و اسناد انبار</h3>
+              <div class="card-sub">مدیریت فروش، خرید، مرجوعی، ضایعات و تبدیل پیش‌فاکتور به فروش</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" onclick="openPurchaseModal('purchase')">+ فاکتور خرید</button>
+              <button class="btn btn-sm" onclick="openPurchaseModal('sale_return')">+ مرجوعی فروش</button>
+              <button class="btn btn-sm" onclick="openPurchaseModal('waste')">+ ثبت ضایعات</button>
+              <button class="btn btn-sm" onclick="window.location='/api/reports/export-excel'">خروجی اکسل</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+            <input class="input" id="inv-search" placeholder="جستجو شماره فاکتور، نام مشتری یا پروژه..." style="max-width:290px" oninput="loadInvoices()" />
+            <select class="select" id="inv-filter-type" style="max-width:170px" onchange="loadInvoices()">
+              <option value="">همه انواع سند</option>
+              <option value="sale">فروش</option>
+              <option value="purchase">خرید</option>
+              <option value="sale_return">مرجوعی فروش</option>
+              <option value="waste">ضایعات</option>
+            </select>
+            <select class="select" id="inv-filter-status" style="max-width:170px" onchange="loadInvoices()">
+              <option value="">همه وضعیت‌ها</option>
+              <option value="finalized">نهایی‌شده</option>
+              <option value="proforma">پیش‌فاکتور</option>
+              <option value="draft_hold">معلق</option>
+              <option value="open_table">میز باز</option>
+              <option value="void">ابطال‌شده</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>شماره سند</th><th>تاریخ</th><th>نوع</th><th>طرف حساب</th>
+                  <th>مبلغ کل</th><th>پرداختی</th><th>وضعیت</th><th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PARTIES -->
+      <section class="view-section" id="view-parties">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">اشخاص، شرکت‌ها و حساب دفتری (نسیه)</h3>
+              <div class="card-sub">مشتریان، تامین‌کنندگان، شرکت‌ها و رانندگان</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm" onclick="openCallerIdTest()">جستجوی تماس ورودی</button>
+              <button class="btn btn-primary btn-sm" onclick="openPartyModal()">+ شخص جدید</button>
+            </div>
+          </div>
+          <div style="margin-bottom:14px">
+            <input class="input" id="party-search" placeholder="جستجو با نام، شماره تماس، شرکت یا کد اشتراک..." style="max-width:360px" oninput="loadParties()" />
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>نام / شرکت</th><th>نقش</th><th>موبایل</th><th>وضعیت حساب</th><th>امتیاز</th><th>عملیات</th></tr>
+              </thead>
+              <tbody id="parties-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CHEQUES & INSTALLMENTS -->
+      <section class="view-section" id="view-cheques">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">چک‌های صیادی</h3>
+              <button class="btn btn-primary btn-sm" onclick="openChequeModal()">+ ثبت چک</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>نوع</th><th>شخص</th><th>بانک / صیادی</th><th>مبلغ</th><th>سررسید</th><th>اقدام</th></tr></thead>
+                <tbody id="cheques-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">دفترچه اقساط</h3></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>مشتری</th><th>سررسید</th><th>مبلغ قسط</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                <tbody id="installments-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FINANCE, ACCOUNTS, P&L & SHIFTS -->
+      <section class="view-section" id="view-finance">
+        <div style="margin-bottom:16px">
+          <div class="segmented">
+            <button class="seg-btn active" id="ftab-pnl" onclick="showFinanceTab('pnl')">گزارش سود و زیان (P&amp;L)</button>
+            <button class="seg-btn" id="ftab-accounts" onclick="showFinanceTab('accounts')">حساب‌ها، بانک و انتقال وجه</button>
+            <button class="seg-btn" id="ftab-expenses" onclick="showFinanceTab('expenses')">ثبت هزینه و گردش مالی</button>
+            <button class="seg-btn" id="ftab-shifts" onclick="showFinanceTab('shifts')">شیفت صندوق و گزارش وقایع</button>
+          </div>
+        </div>
+
+        <!-- P&L Pane -->
+        <div class="finance-pane" id="fpane-pnl">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">صورت سود و زیان واقعی</h3>
+                <div class="card-sub">محاسبه دقیق درآمد، بهای تمام‌شده، هزینه‌های جاری و حاشیه سود خالص</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <input class="input" id="pnl-from" dir="ltr" placeholder="از 1405/10/01" style="width:135px" />
+                <input class="input" id="pnl-to" dir="ltr" placeholder="تا 1405/10/30" style="width:135px" />
+                <button class="btn btn-primary btn-sm" onclick="loadPnlReport()">محاسبه گزارش</button>
+              </div>
+            </div>
+            <div id="pnl-body"></div>
+          </div>
+        </div>
+
+        <!-- Accounts & Transfer Pane -->
+        <div class="finance-pane" id="fpane-accounts" style="display:none">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">صندوق‌ها و حساب‌های بانکی</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAddAccountModal()">+ حساب / بانک جدید</button>
+              </div>
+              <div id="finance-accounts-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">انتقال وجه بین حساب‌ها (مثلاً کارتخوان به بانک)</h3></div>
+              <div class="form-row">
+                <div class="field"><label>از حساب مبدا</label><select class="select" id="tr-from"></select></div>
+                <div class="field"><label>به حساب مقصد</label><select class="select" id="tr-to"></select></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>مبلغ انتقال (<span class="cur-lbl">تومان</span>)</label><input class="input" type="number" id="tr-amt" min="0" /></div>
+                <div class="field"><label>توضیحات</label><input class="input" id="tr-note" placeholder="واریز روزانه صندوق به بانک" /></div>
+              </div>
+              <button class="btn btn-primary" onclick="submitAccountTransfer()">ثبت انتقال وجه</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses & Transactions Pane -->
+        <div class="finance-pane" id="fpane-expenses" style="display:none">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">ثبت هزینه جاری یا واریز متفرقه</h3></div>
+            <div class="form-row">
+              <div class="field"><label>نوع</label><select class="select" id="tx-dir"><option value="out">پرداخت / هزینه</option><option value="in">دریافت / واریز</option></select></div>
+              <div class="field"><label>دسته‌بندی</label>
+                <input class="input" id="tx-cat" value="اجاره محل" list="expense-cats" />
+                <datalist id="expense-cats">
+                  <option value="اجاره محل"/><option value="حقوق پرسنل"/><option value="آب، برق و گاز"/>
+                  <option value="کرایه حمل و سوخت"/><option value="تعمیرات و نگهداری"/><option value="برداشت مدیر"/>
+                </datalist>
+              </div>
+              <div class="field"><label>مبلغ (<span class="cur-lbl">تومان</span>)</label><input class="input" type="number" id="tx-amount" min="0" /></div>
+              <div class="field"><label>حساب / صندوق</label><select class="select" id="tx-account"></select></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+              <div class="field" style="flex:1;margin-bottom:0"><label>توضیحات</label><input class="input" id="tx-note" /></div>
+              <button class="btn btn-primary" onclick="submitTransaction()">ثبت سند مالی</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">تراکنش‌های اخیر</h3></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>تاریخ</th><th>نوع</th><th>دسته‌بندی</th><th>حساب</th><th>مبلغ</th><th>توضیحات</th></tr></thead><tbody id="tx-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- Shifts & Audit Pane -->
+        <div class="finance-pane" id="fpane-shifts" style="display:none">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">مدیریت شیفت و مغایرت‌گیری صندوق</h3><div id="shift-action-btns"></div></div>
+            <div id="shift-status-box" style="margin-bottom:12px"></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>تاریخ</th><th>صندوقدار</th><th>نقدی سیستم</th><th>نقدی شمارش</th><th>مغایرت</th><th>کارتخوان</th></tr></thead>
+                <tbody id="shifts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" id="audit-card">
+            <div class="card-header"><h3 class="card-title">گزارش وقایع حساس و تغییرات (Audit Log)</h3></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>تاریخ</th><th>کاربر</th><th>عملیات</th><th>شرح</th></tr></thead><tbody id="audit-tbody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. SETTINGS -->
+      <section class="view-section" id="view-settings">
+        <div style="margin-bottom:16px">
+          <div class="segmented">
+            <button class="seg-btn active" onclick="showSettingsTab('general')" id="stab-general">کسب‌وکار و ماژول‌ها</button>
+            <button class="seg-btn" onclick="showSettingsTab('appearance')" id="stab-appearance">ظاهر، تم و فونت</button>
+            <button class="seg-btn" onclick="showSettingsTab('hardware')" id="stab-hardware">سخت‌افزار</button>
+            <button class="seg-btn" onclick="showSettingsTab('backup')" id="stab-backup">بکاپ و بازیابی</button>
+            <button class="seg-btn" onclick="showSettingsTab('users')" id="stab-users">کاربران</button>
+            <button class="seg-btn" onclick="showSettingsTab('license')" id="stab-license">لایسنس</button>
+          </div>
+        </div>
+
+        <!-- General -->
+        <div class="card settings-pane" id="pane-general">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">اطلاعات کسب‌وکار و ماژول‌های صنفی</h3>
+              <div class="card-sub">تمامی امکانات را متناسب با نوع کار خود سفارشی کنید</div>
+            </div>
+            <button class="btn btn-soft btn-sm" onclick="openOnboardingModal()">انتخاب از ۱۳ پروفایل مشاغل</button>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>نام فروشگاه / شرکت / کارخانه</label><input class="input" id="set-store-name" /></div>
+            <div class="field"><label>تلفن روی فاکتور</label><input class="input" id="set-store-phone" /></div>
+            <div class="field"><label>شناسه ملی / کد اقتصادی</label><input class="input" id="set-national-id" dir="ltr" /></div>
+            <div class="field"><label>واحد نمایش پول</label>
+              <select class="select" id="set-currency"><option value="toman">تومان</option><option value="rial">ریال</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>آدرس</label><input class="input" id="set-store-addr" /></div>
+            <div class="field"><label>اینستاگرام / سایت</label><input class="input" id="set-store-ig" dir="ltr" /></div>
+            <div class="field"><label>قالب چاپ پیش‌فرض</label>
+              <select class="select" id="set-print-fmt">
+                <option value="thermal">فیش حرارتی ۸۰ میلی‌متری</option>
+                <option value="a4">فاکتور رسمی A4 و بارنامه</option>
+              </select>
+            </div>
+            <div class="field"><label>مالیات ارزش افزوده (%)</label><input class="input" type="number" id="set-tax" min="0" max="30" /></div>
+          </div>
+          <div class="field"><label>توضیحات و شرایط پایین فاکتور</label><input class="input" id="set-footer" /></div>
+
+          <div style="margin:14px 0;padding:14px;background:var(--surface-2);border-radius:12px">
+            <div style="font-weight:700;font-size:13px;margin-bottom:10px">ماژول‌های فعال سیستم:</div>
+            <div class="form-row" id="feature-flags-grid"></div>
+          </div>
+          <div style="margin:14px 0;padding:12px 14px;background:var(--primary-soft);border-radius:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span style="font-size:13px"><strong>آدرس اتصال موبایل و تبلت روی وای‌فای داخلی (آفلاین):</strong></span>
+            <code id="lan-url-display" dir="ltr" style="font-weight:800;font-size:14px;color:var(--primary)"></code>
+          </div>
+          <button class="btn btn-primary" onclick="saveGeneralSettings()">ذخیره تغییرات</button>
+        </div>
+
+        <!-- Appearance, Themes & Font Scale -->
+        <div class="card settings-pane" id="pane-appearance" style="display:none">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">شخصی‌سازی تم ظاهری و اندازه فونت</h3>
+              <div class="card-sub">تم‌ها و اندازه نوشته‌ها به‌صورت آنی اعمال و ذخیره می‌شوند</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>انتخاب تم مدرن:</label>
+            <div class="theme-grid" id="theme-picker-grid"></div>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label>اندازه فونت و تراکم رابط کاربری:</label>
+            <div class="segmented" id="scale-picker">
+              <button class="seg-btn" data-scale="compact" onclick="setFontScale('compact')">فشرده (مناسب مانیتور کوچک)</button>
+              <button class="seg-btn active" data-scale="normal" onclick="setFontScale('normal')">استاندارد</button>
+              <button class="seg-btn" data-scale="large" onclick="setFontScale('large')">درشت و خوانا</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware -->
+        <div class="card settings-pane" id="pane-hardware" style="display:none">
+          <div class="card-header">
+            <h3 class="card-title">تنظیمات دستگاه‌های جانبی</h3>
+            <button class="btn btn-soft btn-sm" onclick="discoverHardware()">شناسایی خودکار پرینترها و پورت‌ها</button>
+          </div>
+          <div id="hw-discovered" style="margin-bottom:14px"></div>
+          <div class="grid grid-2">
+            <div class="card" style="background:var(--surface-2);box-shadow:none">
+              <h4 style="margin-top:0">فیش‌پرینتر حرارتی (۸۰ / ۵۸ میلی‌متر)</h4>
+              <div class="field"><label>روش چاپ</label>
+                <select class="select" id="hw-rcp-mode">
+                  <option value="html_print">چاپ استاندارد فارسی ویندوز</option>
+                  <option value="network_escpos">ارسال مستقیم ESC/POS شبکه (پورت 9100)</option>
+                  <option value="windows_raw">ارسال مستقیم RAW ویندوز (pywin32)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>نام پرینتر ویندوز</label><input class="input" id="hw-rcp-win" /></div>
+                <div class="field"><label>IP شبکه</label><input class="input" id="hw-rcp-ip" dir="ltr" /></div>
+                <div class="field"><label>پورت</label><input class="input" type="number" id="hw-rcp-port" dir="ltr" /></div>
+              </div>
+              <button class="btn btn-sm" onclick="testCashDrawer()">تست کشوی پول</button>
+            </div>
+            <div class="card" style="background:var(--surface-2);box-shadow:none">
+              <h4 style="margin-top:0">لیبل‌زن بارکد (Label Printer)</h4>
+              <div class="field"><label>روش چاپ لیبل</label>
+                <select class="select" id="hw-lbl-mode">
+                  <option value="html_svg">چاپ لیبل دقیق فارسی + بارکد SVG</option>
+                  <option value="tspl_network">دستور خام TSPL شبکه (TSC / Meva / Rongta)</option>
+                  <option value="tspl_windows">دستور خام TSPL ویندوز RAW</option>
+                  <option value="zpl_network">دستور خام ZPL شبکه (Zebra)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>عرض (mm)</label><input class="input" type="number" id="hw-lbl-w" /></div>
+                <div class="field"><label>ارتفاع (mm)</label><input class="input" type="number" id="hw-lbl-h" /></div>
+                <div class="field"><label>IP لیبل‌زن</label><input class="input" id="hw-lbl-ip" dir="ltr" /></div>
+              </div>
+            </div>
+            <div class="card" style="background:var(--surface-2);box-shadow:none">
+              <h4 style="margin-top:0">دستگاه کارتخوان بانکی (POS Terminal)</h4>
+              <div class="form-row">
+                <div class="field"><label>حالت اتصال</label>
+                  <select class="select" id="hw-pos-mode">
+                    <option value="simulation">آزمایشی (شبیه‌سازی)</option>
+                    <option value="tcp">شبکه LAN (TCP/IP)</option>
+                    <option value="serial">کابل سریال / USB (COM)</option>
+                  </select>
+                </div>
+                <div class="field"><label>پروتکل بانکی</label>
+                  <select class="select" id="hw-pos-proto">
+                    <option value="json_pcpos">JSON PCPOS</option>
+                    <option value="behpardakht">به‌پرداخت ملت</option>
+                    <option value="saman">سامان کیش</option>
+                    <option value="parsian">پارسیان</option>
+                    <option value="sadad">سداد ملی</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label>IP کارتخوان</label><input class="input" id="hw-pos-ip" dir="ltr" /></div>
+                <div class="field"><label>پورت TCP</label><input class="input" type="number" id="hw-pos-port" dir="ltr" /></div>
+                <div class="field"><label>پورت COM</label><input class="input" id="hw-pos-com" dir="ltr" /></div>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="testPosTerminal()">تست اتصال کارتخوان</button>
+            </div>
+            <div class="card" style="background:var(--surface-2);box-shadow:none">
+              <h4 style="margin-top:0">پرینترهای آشپزخانه و بار</h4>
+              <div class="form-row">
+                <div class="field"><label>IP پرینتر آشپزخانه</label><input class="input" id="hw-kitch-ip" dir="ltr" /></div>
+                <div class="field"><label>IP پرینتر بار / نوشیدنی</label><input class="input" id="hw-bar-ip" dir="ltr" /></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveHardwareSettings()">ذخیره تنظیمات سخت‌افزار</button>
+        </div>
+
+        <!-- Backup -->
+        <div class="card settings-pane" id="pane-backup" style="display:none">
+          <div class="card-header">
+            <h3 class="card-title">پشتیبان‌گیری و بازیابی دیتابیس</h3>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-sm" onclick="createBackupNow()">+ ایجاد بکاپ جدید</button>
+              <label class="btn btn-sm" style="cursor:pointer">بازیابی فایل بکاپ<input type="file" accept=".zip,.db" style="display:none" onchange="restoreBackupFile(this)" /></label>
+            </div>
+          </div>
+          <p style="color:var(--text-muted);font-size:13px;margin-top:0">کل اطلاعات داخل فایل <code>data/store.db</code> ذخیره می‌شود و هنگام هر بار بستن برنامه یک نسخه پشتیبان فشرده خودکار در <code>data/backups</code> ایجاد می‌گردد.</p>
+          <div id="backup-list"></div>
+        </div>
+
+        <!-- Users -->
+        <div class="card settings-pane" id="pane-users" style="display:none">
+          <div class="card-header">
+            <h3 class="card-title">کاربران و سطوح دسترسی</h3>
+            <button class="btn btn-primary btn-sm" onclick="openAddUserModal()">+ کاربر جدید</button>
+          </div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>نام کاربری</th><th>نام کامل</th><th>نقش</th><th>مشاهده سود و خرید</th><th>اجازه ابطال</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+        </div>
+
+        <!-- License -->
+        <div class="card settings-pane" id="pane-license" style="display:none">
+          <div class="card-header"><h3 class="card-title">وضعیت لایسنس آفلاین (Ed25519)</h3></div>
+          <div id="license-detail-box" style="margin-bottom:16px"></div>
+          <div class="card" style="background:var(--surface-2);box-shadow:none">
+            <div class="field">
+              <label>شناسه سخت‌افزاری سیستم (HWID):</label>
+              <div style="display:flex;gap:8px">
+                <input class="input" id="lic-hwid" readonly dir="ltr" style="font-family:ui-monospace,monospace;font-weight:800;font-size:15px" />
+                <button class="btn btn-primary" onclick="copyHwid()">کپی HWID</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>کد فعال‌سازی یا فایل <code>.lic</code>:</label>
+              <textarea class="textarea" id="lic-input" rows="4" dir="ltr" placeholder="کد فعال‌سازی را اینجا وارد کنید..."></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-success" onclick="activateLicense()">فعال‌سازی آفلاین</button>
+              <label class="btn" style="cursor:pointer">انتخاب فایل .lic<input type="file" accept=".lic,.json,.txt" style="display:none" onchange="loadLicFile(this)" /></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Main Modal -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal-box" id="modal-box">
+    <div class="card-header" style="margin-bottom:14px">
+      <h3 class="card-title" id="modal-title">عنوان</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">بستن</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Command Palette (Ctrl+K) -->
+<div class="modal-backdrop" id="cmd-backdrop">
+  <div class="modal-box cmd-box">
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="cmd-input" placeholder="جستجوی کالا، مشتری، شماره فاکتور یا رفتن به بخش‌ها..." autocomplete="off" />
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+  </div>
+</div>
+
+<div id="print-zone"></div>
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
